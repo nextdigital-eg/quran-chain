@@ -63,11 +63,15 @@
       </div>
 
       <div class="hero-video">
-        <div class="video-frame">
+        <div class="video-frame" id="vframe">
           <video id="explainer" controls playsinline preload="metadata" poster="assets/img/poster.jpg" width="1080" height="1920">
             <source src="assets/video/chain.mp4" type="video/mp4">
             المتصفح بتاعك مش بيشغّل الفيديو. <a href="assets/video/chain.mp4">نزّله من هنا</a>.
           </video>
+          <img class="poster" src="assets/img/poster.jpg" alt="غلاف فيديو منظومة التحفيظ المترابطة" width="720" height="1280">
+          <button class="play" type="button" aria-label="شغّل الفيديو">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>
+          </button>
         </div>
         <p class="video-cap">دقيقة و٤٧ — المنظومة كاملة في فيديو واحد</p>
       </div>
@@ -283,11 +287,17 @@
 <script>
 (function () {
   var v = document.getElementById('explainer');
-  if (!v) return;
-  // اضغط على البوستر يشغّل الفيديو في مكانه
-  v.addEventListener('click', function () {
-    if (v.paused) { v.play().catch(function () {}); }
-  }, { passive: true });
+  var frame = document.getElementById('vframe');
+  if (!v || !frame) return;
+  function start(e) {
+    if (e) { e.preventDefault(); }
+    frame.classList.add('playing');
+    v.play().catch(function () {});
+  }
+  frame.addEventListener('click', function (e) {
+    if (!frame.classList.contains('playing')) { start(e); }
+  });
+  v.addEventListener('play', function () { frame.classList.add('playing'); });
 })();
 </script>
 </body>
